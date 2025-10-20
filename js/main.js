@@ -1,5 +1,3 @@
-// RANDOM COLOR GENERATOR
-
 const buttonsColor = document.querySelectorAll('.btn-color')
 const javaScript = document.querySelector('#js-color')
 
@@ -29,8 +27,6 @@ window.onkeydown = (event) => {
     }
 }
 
-// SLIDER BLOCK
-
 const slides = document.querySelectorAll('.slide')
 const next = document.querySelector('#next')
 const prev = document.querySelector('#prev')
@@ -49,7 +45,6 @@ const showSlide = (i = 0) => {
 
 hideSlide()
 showSlide(index)
-
 
 const autoSlider = (i = 0) => {
     setInterval(() => {
@@ -75,3 +70,38 @@ prev.onclick = () => {
 }
 
 autoSlider(index)
+
+const phoneInput = document.querySelector('#phone');
+const iinInput = document.querySelector('#iin');
+const validateBtn = document.querySelector('#validate');
+const resultBlock = document.querySelector('#result');
+
+function checkRussianPhone(phone) {
+    const phoneRegex = /^(\+7|8)\d{10}$/;
+    return phoneRegex.test(phone);
+}
+
+function checkIIN(iin) {
+    const iinRegex = /^\d{12}$/;
+    return iinRegex.test(iin);
+}
+
+validateBtn.onclick = () => {
+    const phone = phoneInput.value.trim();
+    const iin = iinInput.value.trim();
+    let message = "";
+
+    if (checkRussianPhone(phone)) {
+        message += `✅ Телефон валиден (${phone})<br>`;
+    } else {
+        message += `❌ Неверный номер телефона (${phone})<br>`;
+    }
+
+    if (checkIIN(iin)) {
+        message += `✅ ИИН валиден (${iin})<br>`;
+    } else {
+        message += `❌ Неверный ИИН (${iin})<br>`;
+    }
+
+    resultBlock.innerHTML = message;
+};
